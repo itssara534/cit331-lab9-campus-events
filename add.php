@@ -115,6 +115,5 @@ require __DIR__ . "/includes/header.php";
 
   <!-- UPLOAD-FIELD -->
 
-  <button type="submit">Save event</button>
-</form>
-<?php require __DIR__ . "/includes/footer.php"; ?>
+  <label for="poster">Poster image (optional, JPG, PNG or WEBP, up to 1 MB)</label>
+  <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp">
