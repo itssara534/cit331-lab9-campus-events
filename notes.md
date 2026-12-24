@@ -28,3 +28,10 @@
 3. Why are the flash messages looked up in an array instead of printed? Only known keys map to fixed text, so a visitor cannot make the page print their own text. An unknown msg gives no message at all.
 4. Which array functions calculate the statistics? array_sum with array_column for the seats, array_filter and count for the upcoming events, and array_count_values for the categories.
 5. What could go wrong if the code printed $_GET["msg"] directly? A link like events.php?msg=<script>... would run the attacker's script in the visitor's browser (an XSS attack).
+
+## Task 4: add
+1. What is Post-Redirect-Get and which problem does it solve? After a successful POST the server redirects to a normal GET page. Pressing F5 then only repeats the harmless GET, so the form is not resubmitted and the event is not saved twice.
+2. Which function validated the seats? What does it return for "ten"? filter_var with FILTER_VALIDATE_INT and a range of 1 to 500. For "ten" it returns false.
+3. How is the date validated (two checks)? First createFromFormat must parse it as Y-m-d, then formatting it back must give the same text, which catches impossible dates like 2027-02-31. After that it is also checked that the date is not in the past.
+4. What was the message when I changed the category value in DevTools? "Choose a category from the list." in_array with the CATEGORIES list and strict mode refuses any value that is not on the list.
+5. Where should text be escaped: when it is saved or when it is printed? When it is printed. The data stays as the user wrote it, and each output (HTML, CSV, JSON) escapes it in the way that output needs.
