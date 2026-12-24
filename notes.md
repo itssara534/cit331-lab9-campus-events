@@ -61,3 +61,17 @@
 2. Why does the file get a random name? It stops name tricks (like ../ or shell.php.jpg), prevents one upload from overwriting another and makes the name impossible to guess.
 3. What does .htaccess in uploads protect against? It refuses to run PHP files from that folder, even if one slipped through, and Options -Indexes stops anyone from listing the folder.
 4. Which PHP settings limit upload size? upload_max_filesize (the largest single file) and post_max_size (the whole request) in php.ini.
+## Task 7: attack table
+| # | What I did | What happened | Code that stopped it |
+|---|---|---|---|
+| 1 | Added an event with the title <img src=x onerror=alert(1)> | Shown as text in the list, no alert | e() (htmlspecialchars) when printing |
+| 2 | Opened events.php?q=<script>alert(1)</script> | The text appears in the search box, nothing runs | e($q) in the input value |
+| 3 | Typed delete.php in the address bar | 405 message, no data changed | The REQUEST_METHOD !== "POST" check in delete.php |
+| 4 | Sent id=abc to delete.php with the form | Redirect with "That event does not exist.", no data changed | filter_var FILTER_VALIDATE_INT and the findEvent null check |
+| 5 | Uploaded a 2 MB image | Size message, nothing saved | The $file["size"] > 1_000_000 check in add.php |
+| 6 | Uploaded a text file renamed to .png | "must be a real JPG, PNG or WEBP image", nothing saved | finfo and getimagesize in add.php |
+| 7 | Opened data/events.json and uploads/ in the browser | 403 Forbidden, no directory listing | data/.htaccess (Require all denied) and uploads/.htaccess (Options -Indexes) |
+| 8 | Opened api/events.php?id=1%20OR%201=1 | 404 and the JSON {"error":"Event not found"} | filter_var FILTER_VALIDATE_INT returns false, so no event is found |
+
+Something I would still improve (hint: CSRF tokens for forms, login for the admin pages, a real database): I would add a login so only admins can add and delete events, CSRF tokens on the forms, and replace the JSON file with a real MySQL database.
+

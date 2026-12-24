@@ -118,3 +118,7 @@ require __DIR__ . "/includes/header.php";
 
   <label for="poster">Poster image (optional, JPG, PNG or WEBP, up to 1 MB)</label>
   <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp">
+  <button type="submit">Add event</button>
+</form>
+
+<?php require __DIR__ . "/includes/footer.php"; ?>
