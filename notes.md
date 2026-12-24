@@ -35,3 +35,17 @@
 3. How is the date validated (two checks)? First createFromFormat must parse it as Y-m-d, then formatting it back must give the same text, which catches impossible dates like 2027-02-31. After that it is also checked that the date is not in the past.
 4. What was the message when I changed the category value in DevTools? "Choose a category from the list." in_array with the CATEGORIES list and strict mode refuses any value that is not on the list.
 5. Where should text be escaped: when it is saved or when it is printed? When it is printed. The data stays as the user wrote it, and each output (HTML, CSV, JSON) escapes it in the way that output needs.
+
+## Task 5: delete and export
+| Address | Status | What the page shows |
+|---|---|---|
+| events.php | 200 | The events list |
+| delete.php (typed in the address bar) | 405 | "405 Method Not Allowed: use the Delete button on the events page." |
+| nonexistent.php | 404 | The server's Not Found page |
+| data/events.json | 403 | Forbidden |
+| export.php | 200 | The browser downloads events-(date).csv |
+
+1. Why must delete use POST? Links (GET) can be prefetched by browsers, followed by crawlers or triggered from another page, which could delete data by accident or on purpose. POST needs a real form submission.
+2. What do the two headers in export.php do? Content-Type text/csv tells the browser what kind of data it is. Content-Disposition attachment with a filename makes the browser download it as a file instead of showing it.
+3. Why does delete.php use basename() before unlink()? basename removes any folder part such as ../ from the stored name, so unlink can only delete a file inside the uploads folder.
+4. What does fputcsv do for a value that contains a comma? It puts the value in double quotes (and doubles any quotes inside it), so it stays in one cell.
