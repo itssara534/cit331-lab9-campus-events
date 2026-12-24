@@ -13,3 +13,18 @@
 3. Why is the data folder blocked with .htaccess? Anyone who guesses data/events.json could download all the data. Require all denied makes Apache answer 403, while PHP can still read the file from disk.
 4. What did the test page print for each row? Events before 6, next id 7, saved yes, events while the temporary one exists 7, findEvent found it yes, restored yes, events after restoring 6.
 5. What would happen to the data if two visitors saved at the same instant without a lock? Both would read the same old list and each write back their own version, so one event would be lost, or the two writes could mix and leave a broken JSON file.
+
+## Task 3: list
+| Address | Events shown |
+|---|---|
+| category=Workshop | 2 |
+| when=upcoming | 4 |
+| when=past | 2 |
+| q=lab | 3 |
+| category=Talk&when=past | 0 |
+
+1. What does `use ($category, $when, $q, $today)` do in the filter function? A PHP anonymous function cannot see variables from outside by itself. use passes those four variables into the function so the filter can use them.
+2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work? ISO dates have a fixed length and the biggest unit first (year, month, day), so alphabetical order is the same as date order.
+3. Why are the flash messages looked up in an array instead of printed? Only known keys map to fixed text, so a visitor cannot make the page print their own text. An unknown msg gives no message at all.
+4. Which array functions calculate the statistics? array_sum with array_column for the seats, array_filter and count for the upcoming events, and array_count_values for the categories.
+5. What could go wrong if the code printed $_GET["msg"] directly? A link like events.php?msg=<script>... would run the attacker's script in the visitor's browser (an XSS attack).
