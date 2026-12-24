@@ -118,3 +118,7 @@ require __DIR__ . "/includes/header.php";
   <button type="submit">Save event</button>
 </form>
 <?php require __DIR__ . "/includes/footer.php"; ?>
+<button type="submit">Add event</button>
+</form>
+
+<?php require __DIR__ . "/includes/footer.php"; ?>
