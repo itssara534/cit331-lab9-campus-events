@@ -65,23 +65,9 @@ $file = $_FILES["poster"] ?? null;
     }
     // MOVE-UPLOAD
 
-    if (count($errors) === 0) {
-        $events = loadEvents();
-        $events[] = [
-            "id" => nextId($events),
-            "title" => $old["title"],
-            "category" => $old["category"],
-            "date" => $old["date"],
-            "place" => $old["place"],
-            "seats" => $seats,
-            "email" => $old["email"],
-            "description" => $old["description"],
-            "poster" => $poster,
-        ];
-        if (saveEvents($events)) {
-            redirect("events.php?msg=added");
-        }
-        $errors[] = "The event could not be saved. Try again later.";
+    if (count($errors) === 0 && $poster !== null && !move_uploaded_file($file["tmp_name"], UPLOAD_DIR . $poster)) {
+        $errors[] = "The poster could not be saved on the server.";
+        $poster = null;
     }
 }
 
