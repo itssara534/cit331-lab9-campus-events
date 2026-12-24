@@ -6,3 +6,10 @@
 3. What is the PHP equivalent of JavaScript's map, filter and reduce? array_map, array_filter and array_reduce. They are functions that take the callback and the array as arguments, not methods of the array.
 4. What does usort need as its second argument, and what does <=> return? It needs a comparison function that takes two elements. The spaceship operator <=> returns -1 if the left side is smaller, 0 if they are equal and 1 if the left side is larger.
 5. Why is an array of records the same shape as JSON? A list of associative arrays is exactly a JSON array of objects. json_decode with true gives that shape and json_encode turns it back into text.
+
+## Task 2: storage
+1. What does LOCK_EX do and why does a web application need it? It puts an exclusive lock on the file while it is being written, so no other request can write at the same moment. A web server handles many visitors at once, so without the lock two writes could mix and damage the file.
+2. What does loadEvents return when the file is damaged? Why not let the error show? It returns an empty list. The page keeps working instead of crashing, and visitors do not see a raw PHP error that can reveal file paths.
+3. Why is the data folder blocked with .htaccess? Anyone who guesses data/events.json could download all the data. Require all denied makes Apache answer 403, while PHP can still read the file from disk.
+4. What did the test page print for each row? Events before 6, next id 7, saved yes, events while the temporary one exists 7, findEvent found it yes, restored yes, events after restoring 6.
+5. What would happen to the data if two visitors saved at the same instant without a lock? Both would read the same old list and each write back their own version, so one event would be lost, or the two writes could mix and leave a broken JSON file.
